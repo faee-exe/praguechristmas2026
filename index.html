@@ -1,4 +1,219 @@
-<video width="640" height="360" controls preload="metadata" poster="thumbnail.jpg">
-  <source src="PXL_20261211_181308483.mp4" type="video/mp4" />
-  Your browser does not support the HTML5 video tag.
-</video>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prague Christmas 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-deep: #0b101b;
+      --bg-mid: #141d2e;
+      --card-bg: rgba(20, 29, 46, 0.78);
+      --card-border: rgba(247, 214, 150, 0.18);
+      --text-main: #f6f3ec;
+      --text-muted: #b7c0d1;
+      --gold: #f2c572;
+      --gold-soft: rgba(242, 197, 114, 0.14);
+      --crimson: #b8333a;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(184, 51, 58, 0.22), transparent 42%),
+        radial-gradient(circle at 82% 18%, rgba(242, 197, 114, 0.18), transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(56, 97, 140, 0.22), transparent 55%),
+        linear-gradient(165deg, var(--bg-deep) 0%, var(--bg-mid) 55%, #0d1320 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle festive light glow */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(2px 2px at 12% 24%, rgba(255, 248, 231, 0.55), transparent),
+        radial-gradient(2px 2px at 34% 68%, rgba(242, 197, 114, 0.45), transparent),
+        radial-gradient(1.5px 1.5px at 67% 31%, rgba(255, 248, 231, 0.5), transparent),
+        radial-gradient(2px 2px at 84% 76%, rgba(242, 197, 114, 0.4), transparent),
+        radial-gradient(1.5px 1.5px at 52% 15%, rgba(255, 248, 231, 0.45), transparent);
+      opacity: 0.75;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      box-shadow: var(--shadow);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(242, 197, 114, 0.32);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: #fffdf9;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .subtitle {
+      max-width: 56ch;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-size: clamp(0.95rem, 2vw, 1.08rem);
+      line-height: 1.65;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #060911;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      background: #060911;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      padding: 0.3rem 0.75rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #e6e9f0;
+      font-size: 0.8rem;
+    }
+
+    .date-note {
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        border-radius: 18px;
+      }
+
+      .meta-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <header class="header">
+        <div class="badge">Winter Dispatch &bull; December 2026</div>
+        <h1>Prague <span>Christmas</span> 2026</h1>
+        <p class="subtitle">
+          Warm lights, crisp winter air, and seasonal moments captured in Prague.
+        </p>
+      </header>
+
+      <div class="video-frame">
+        <video controls preload="metadata" poster="thumbnail.jpg">
+          <source src="PXL_20261211_181308483.mp4" type="video/mp4" />
+          Your browser does not support the HTML5 video tag.
+        </video>
+      </div>
+
+      <footer class="meta-bar">
+        <div class="meta-tags">
+          <span class="tag">Prague, Czechia</span>
+          <span class="tag">Holiday Season</span>
+          <span class="tag">1080p / MP4</span>
+        </div>
+        <div class="date-note">Recorded December 11, 2026</div>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
