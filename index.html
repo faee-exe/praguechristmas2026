@@ -7,21 +7,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
-      --bg-deep: #0b101b;
-      --bg-mid: #141d2e;
-      --card-bg: rgba(20, 29, 46, 0.78);
-      --card-border: rgba(247, 214, 150, 0.18);
-      --text-main: #f6f3ec;
-      --text-muted: #b7c0d1;
-      --gold: #f2c572;
-      --gold-soft: rgba(242, 197, 114, 0.14);
-      --crimson: #b8333a;
-      --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --bg: #141311;
+      --surface: #1c1a17;
+      --ink: #ebe5d8;
+      --muted: #9e9586;
+      --rule: #34302a;
+      --accent: #d99b43;
+      --tab-active: #26231f;
     }
 
     * {
@@ -31,107 +28,95 @@
     }
 
     body {
-      min-height: 100vh;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--text-main);
-      background:
-        radial-gradient(circle at 18% 12%, rgba(184, 51, 58, 0.22), transparent 42%),
-        radial-gradient(circle at 82% 18%, rgba(242, 197, 114, 0.18), transparent 45%),
-        radial-gradient(circle at 50% 95%, rgba(56, 97, 140, 0.22), transparent 55%),
-        linear-gradient(165deg, var(--bg-deep) 0%, var(--bg-mid) 55%, #0d1320 100%);
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: "Space Mono", monospace;
+      line-height: 1.5;
+      padding: 1.5rem 1rem 3rem;
+      background-image: radial-gradient(rgba(235, 229, 216, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .top {
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.25rem;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem 1.25rem;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    /* Subtle festive light glow */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        radial-gradient(2px 2px at 12% 24%, rgba(255, 248, 231, 0.55), transparent),
-        radial-gradient(2px 2px at 34% 68%, rgba(242, 197, 114, 0.45), transparent),
-        radial-gradient(1.5px 1.5px at 67% 31%, rgba(255, 248, 231, 0.5), transparent),
-        radial-gradient(2px 2px at 84% 76%, rgba(242, 197, 114, 0.4), transparent),
-        radial-gradient(1.5px 1.5px at 52% 15%, rgba(255, 248, 231, 0.45), transparent);
-      opacity: 0.75;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 960px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .card {
-      background: var(--card-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--card-border);
-      border-radius: 24px;
-      padding: clamp(1.5rem, 4vw, 3rem);
-      box-shadow: var(--shadow);
-    }
-
-    .header {
-      text-align: center;
-      margin-bottom: 2rem;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.4rem 0.95rem;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      border: 1px solid rgba(242, 197, 114, 0.32);
-      color: var(--gold);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1.25rem;
     }
 
     h1 {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(2.4rem, 6vw, 4rem);
-      font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -0.01em;
-      color: #fffdf9;
-      margin-bottom: 0.75rem;
+      font-family: "Newsreader", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(1.85rem, 4.5vw, 2.6rem);
+      letter-spacing: -0.02em;
+      color: #f5f0e6;
     }
 
-    h1 span {
-      color: var(--gold);
+    h1 em {
       font-style: italic;
+      color: var(--accent);
     }
 
-    .subtitle {
-      max-width: 56ch;
-      margin: 0 auto;
-      color: var(--text-muted);
-      font-size: clamp(0.95rem, 2vw, 1.08rem);
-      line-height: 1.65;
+    .place {
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
-    .video-frame {
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0;
+    }
+
+    .tab {
+      appearance: none;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--rule);
+      border-bottom: none;
+      padding: 0.5rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+      border-radius: 4px 4px 0 0;
+      transition: color 0.12s, background-color 0.12s;
+    }
+
+    .tab:hover {
+      color: var(--ink);
+    }
+
+    .tab[aria-selected="true"] {
+      background: var(--tab-active);
+      color: #f5f0e6;
+      border-color: #4d463c;
       position: relative;
+      top: 1px;
+    }
+
+    .stage {
+      background: var(--tab-active);
+      border: 1px solid #4d463c;
+      border-radius: 0 4px 4px 4px;
+      padding: 0.85rem;
+    }
+
+    .video-box {
       width: 100%;
       aspect-ratio: 16 / 9;
-      border-radius: 16px;
+      background: #090807;
+      border: 1px solid var(--rule);
       overflow: hidden;
-      background: #060911;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
     }
 
     video {
@@ -139,78 +124,122 @@
       height: 100%;
       display: block;
       object-fit: cover;
-      background: #060911;
+      background: #090807;
     }
 
-    .meta-bar {
+    .foot {
+      margin-top: 0.75rem;
+      padding-top: 0.7rem;
+      border-top: 1px dashed var(--rule);
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      margin-top: 1.5rem;
-      padding-top: 1.35rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.9rem;
-      color: var(--text-muted);
+      gap: 0.4rem 1rem;
+      font-size: 0.75rem;
+      color: var(--muted);
     }
 
-    .meta-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+    .clip-note {
+      color: var(--ink);
     }
 
-    .tag {
-      padding: 0.3rem 0.75rem;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #e6e9f0;
-      font-size: 0.8rem;
-    }
-
-    .date-note {
-      color: var(--gold);
-      font-weight: 500;
-    }
-
-    @media (max-width: 600px) {
-      .card {
-        border-radius: 18px;
+    @media (max-width: 520px) {
+      .stage {
+        padding: 0.6rem;
       }
 
-      .meta-bar {
-        flex-direction: column;
-        align-items: flex-start;
+      .tab {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 0.48rem 0.6rem;
       }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <section class="card">
-      <header class="header">
-        
-        <h1>Prague <span>Christmas</span> 2026</h1>
-      </header>
+  <div class="wrap">
+    <header class="top">
+      <h1>Prague <em>Christmas</em> 2026</h1>
+      <span class="place">Prague, CZ &middot; 1080p MP4</span>
+    </header>
 
-      <div class="video-frame">
-        <video controls preload="metadata" poster="thumbnail.jpg">
-          <source src="PXL_20261211_181308483.mp4" type="video/mp4" />
+    <div class="tabs" role="tablist" aria-label="Videos">
+      <button
+        class="tab"
+        role="tab"
+        id="tab-0"
+        aria-selected="true"
+        data-src="PXL_20261211_181308483.mp4"
+        data-poster="thumbnail.jpg"
+        data-note="PXL_20261211_181308483.mp4"
+        data-date="Recorded Dec 11, 2026"
+      >
+        Clip 01
+      </button>
+      <button
+        class="tab"
+        role="tab"
+        id="tab-1"
+        aria-selected="false"
+        data-src="PXL_20261211_190412000.mp4"
+        data-poster="thumbnail-2.jpg"
+        data-note="PXL_20261211_190412000.mp4"
+        data-date="Recorded Dec 11, 2026"
+      >
+        Clip 02
+      </button>
+      <button
+        class="tab"
+        role="tab"
+        id="tab-2"
+        aria-selected="false"
+        data-src="PXL_20261212_172205119.mp4"
+        data-poster="thumbnail-3.jpg"
+        data-note="PXL_20261212_172205119.mp4"
+        data-date="Recorded Dec 12, 2026"
+      >
+        Clip 03
+      </button>
+    </div>
+
+    <div class="stage" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
+      <div class="video-box">
+        <video id="player" controls preload="metadata" poster="thumbnail.jpg">
+          <source id="player-source" src="PXL_20261211_181308483.mp4" type="video/mp4" />
           Your browser does not support the HTML5 video tag.
         </video>
       </div>
+      <div class="foot">
+        <span class="clip-note" id="clip-note">PXL_20261211_181308483.mp4</span>
+        <span id="clip-date">Recorded Dec 11, 2026</span>
+      </div>
+    </div>
+  </div>
 
-      <footer class="meta-bar">
-        <div class="meta-tags">
-          <span class="tag">Prague, Czechia</span>
-        
-          <span class="tag">1080p / MP4</span>
-        </div>
-        <div class="date-note">Recorded December 11, 2026</div>
-      </footer>
-    </section>
-  </main>
+  <script>
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panel = document.getElementById('panel-0');
+    const player = document.getElementById('player');
+    const source = document.getElementById('player-source');
+    const clipNote = document.getElementById('clip-note');
+    const clipDate = document.getElementById('clip-date');
+
+    function activateTab(tab) {
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+      panel.setAttribute('aria-labelledby', tab.id);
+
+      player.pause();
+      player.setAttribute('poster', tab.dataset.poster || '');
+      source.src = tab.dataset.src;
+      player.load();
+
+      clipNote.textContent = tab.dataset.note || tab.dataset.src;
+      clipDate.textContent = tab.dataset.date || '';
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => activateTab(tab));
+    });
+  </script>
 </body>
 </html>
